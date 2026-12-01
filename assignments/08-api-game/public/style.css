@@ -1,0 +1,37 @@
+body {
+    font-family: Helvetica, sans-serif;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #d3dfed;
+}
+
+h1 {
+    text-align: center;
+    color: #17293d;
+    font-size: 40px;
+}
+
+#question {
+    font-size: 32px;
+    color: #17293d;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #17293d;
+    color: #d0d3d6;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#answers button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#progLine {
+    width: 100%;
+}

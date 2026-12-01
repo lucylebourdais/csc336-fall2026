@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Trivia Game</title>
+        <link rel="stylesheet" type="text/css" href="style.css"> 
+        <script src="./script.js" defer></script>
+    </head>
+    <body>
+        <div id="start">
+            <h1>Trivia Game</h1>
+            <button id="startBtn">Start Game</button>
+        </div>
+
+        <div id="game">
+            <label for="progLine">Progress:</label>
+            <progress id="progLine" value="0" max="10"></progress>
+            <p>Score: <span id="score">0</span></p>
+        
+            <p id="question"></p>
+            <div id="answers"></div>
+        
+
+            <div id="feedback"></div>
+
+            <button id="nextBtn">Next Question</button>
+       </div>
+
+       <div id="gameOver">
+            <p id="finalScore">Final Score: 0</p>
+            <input id="nameInput" placeholder="Enter your name">
+            <button id="saveScore">Save Score</button>
+       </div>
+
+       <div id="leaderboard">
+            <h2>Leaderboard</h2>
+            <ol id="leaderList">
+
+            </ol>
+       </div>
+
+    </body>
+</html> 
