@@ -21,7 +21,7 @@ const projectResult = await projects.insertMany([
 await sessions.deleteMany({});
 
 await sessions.insertMany([
-    { projectId: projectResult.insertedIds[0], date: new Date("2026-11-06"), minutes: 120, location: "Park", partsWorkedOn: ["Neck","Body"], partsFinished: ["Neck"], notes: "Neckline done in 1 sitting! Body is cast", mood: "Productive"},
+    { projectId: projectResult.insertedIds[0], date: new Date("2026-11-05"), minutes: 120, location: "Park", partsWorkedOn: ["Neck","Body"], partsFinished: ["Neck"], notes: "Neckline done in 1 sitting! Body is cast", mood: "Productive"},
 
     { projectId: projectResult.insertedIds[0], date: new Date("2026-11-06"), minutes: 360, location: "Dog-sitting Job", partsWorkedOn: ["Body"], partsFinished: [], notes: "Half of the body done in 6 hours", mood: "Productive"},
 

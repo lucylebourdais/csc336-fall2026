@@ -3,15 +3,17 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-"scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "watch": "vite build --watch",
-  "lint": "oxlint",
-  "preview": "vite preview"
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "watch": "vite build --watch",
+    "lint": "oxlint",
+    "preview": "vite preview"
   },
   "dependencies": {
+    "chart.js": "^4.6.3",
     "react": "^19.3.1",
+    "react-chartjs-2": "^6.0.0",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
