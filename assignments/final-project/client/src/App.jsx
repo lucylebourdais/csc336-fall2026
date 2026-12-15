@@ -1,25 +1,61 @@
 import { useState } from "react";
+import { useEffect } from "react";
+
+import ProjectCard from "./ProjectCard.jsx";
+import SessionItem from "./SessionItem.jsx";
+
 
 function App() {
-  // food is a piece of state: data that, when it changes, should change the page.
-  // setFood is the ONLY way to change it. Calling setFood tells React to redraw.
-  const [food, setFood] = useState("");
+  const [projects, setProjects] = useState([]);
+  const [sessions, setSessions] = useState([]);
 
-  // The same fetch code as Assignment 8. "/get/food" goes to the same server
-  // that sent us this page, so we don't need "http://localhost:3000" in front.
-  async function getFood() {
-    let response = await fetch("/get/food");
-    let data = await response.json();
-    setFood(data.name);
-  }
+  // Fetch projects once after the initial render.
+  useEffect(() => {
+    async function getProjects() {
+      const projectsResponse = await fetch("/api/projects").then((res) =>
+        res.json()
+      );
+      setProjects(projectsResponse);
+    }
 
-  // onClick={getFood} is React's version of addEventListener("click", getFood).
-  // {food} puts the current value of food into the page.
+    getProjects();
+  }, []);
+
+  // Fetch sessions once after the initial render.
+  useEffect(() => {
+    async function getSessions() {
+      const sessionsResponse = await fetch("/api/sessions").then((res) =>
+        res.json()
+      );
+      setSessions(sessionsResponse);
+    }
+
+    getSessions();
+  }, []);
+
   return (
     <div>
-      <h1>Hello from React!</h1>
-      <button onClick={getFood}>Get a food</button>
-      <p>The server says: {food}</p>
+
+      <h1>Knit Sweater Tracker</h1>
+
+      <h2>Projects</h2>
+      {projects.map((project) => ( // goes through projects array and renders a ProjectCard for each project
+        <ProjectCard key={project._id} project={project} />
+      ))}
+
+      <h2>Knitting Sessions</h2>
+
+      {sessions.map((session) => { // goes through each session
+      const matchingProject = projects.find(
+        (project) => project._id === session.projectId // matches the session to the project it belongs to
+      );
+      const projectName = matchingProject
+        ? matchingProject.name // if the project is found, use its name
+        : "Untitled Project"; // if not, it displays "Untitled Project" instead of crashing the app
+        return <SessionItem key={session._id} session={session} projectName={projectName} />;
+      })}
+
+
     </div>
   );
 }
